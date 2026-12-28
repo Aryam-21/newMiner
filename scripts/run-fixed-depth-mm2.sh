@@ -46,6 +46,7 @@ max_steps=${MM2_MAX_STEPS:-10000000}
 [[ $timeout_seconds =~ ^[1-9][0-9]*$ ]] || fail 'MM2_TIMEOUT_SECONDS must be a positive integer'
 [[ $max_steps =~ ^[1-9][0-9]*$ ]] || fail 'MM2_MAX_STEPS must be a positive integer'
 [[ -x $mork_bin ]] || fail "MORK executable not found: $mork_bin"
+command -v rg >/dev/null || fail 'ripgrep (rg) is required'
 [[ -x /usr/bin/time ]] || fail '/usr/bin/time is required for run metrics'
 [[ -f $data && -r $data ]] || fail "dataset is not readable: $data"
 metrics=${output%.metta}.metrics.tsv
@@ -66,6 +67,9 @@ cleanup() {
 trap cleanup EXIT
 trap 'exit 130' INT
 trap 'exit 143' TERM
+# FACT data never changes during a run, so the grouped counter may reuse its
+# per-clause tables. Set MORK_FACTOR_CACHE=0 to disable.
+export MORK_FACTOR_CACHE=${MORK_FACTOR_CACHE:-1}
 modules=(fixed-depth-canonical fixed-depth-support)
 if (( size > 3 )); then
   modules=(fixed-depth-wide-canonical fixed-depth-wide)

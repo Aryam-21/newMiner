@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Focused canonicalization regression; all generated artifacts stay temporary.
 set -euo pipefail
+command -v rg >/dev/null || { echo 'ERROR: ripgrep (rg) is required' >&2; exit 1; }
 root=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
 mork_bin=${MORK_BIN:-$root/../MORK/target/release/mork}
 scratch=$(mktemp -d "${TMPDIR:-/tmp}/newminer-canonical-tests.XXXXXX")

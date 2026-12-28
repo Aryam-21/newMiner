@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # End-to-end MM2 checks: conjunctions, compact metrics, and test-owned states.
 set -euo pipefail
+command -v rg >/dev/null || { echo 'ERROR: ripgrep (rg) is required' >&2; exit 1; }
 
 root=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
 runner=$root/scripts/run-fixed-depth-mm2.sh
