@@ -1,7 +1,6 @@
 #!/usr/bin/env bash
 # Check the lower bound independently of the full miner; no saved run artifacts.
 set -euo pipefail
-command -v rg >/dev/null || { echo 'ERROR: ripgrep (rg) is required' >&2; exit 1; }
 root=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
 mork_bin=${MORK_BIN:-$root/../MORK/target/release/mork}
 scratch=$(mktemp -d "${TMPDIR:-/tmp}/newminer-budget-tests.XXXXXX")

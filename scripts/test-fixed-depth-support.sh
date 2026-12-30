@@ -1,7 +1,6 @@
 #!/usr/bin/env bash
 # Exact support and adaptive counter-path checks against the installed MORK.
 set -euo pipefail
-command -v rg >/dev/null || { echo 'ERROR: ripgrep (rg) is required' >&2; exit 1; }
 export LC_ALL=C
 
 root=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)

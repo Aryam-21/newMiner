@@ -2,7 +2,6 @@
 # Generation and depth-budget regression. Optionally compare a pre-change
 # source snapshot: test-fixed-depth-generation.sh /path/to/baseline-root
 set -euo pipefail
-command -v rg >/dev/null || { echo 'ERROR: ripgrep (rg) is required' >&2; exit 1; }
 export LC_ALL=C
 root=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
 mork_bin=${MORK_BIN:-$root/../MORK/target/release/mork}
