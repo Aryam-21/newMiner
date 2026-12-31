@@ -362,6 +362,11 @@
       (, (fd-observed $cd $p $v $value))
       (O (pure (fd-observed-type $cd $p $v $value $exp) $exp
            (i8_to_string (is_exp (' $value)))))))
+    ;; Remember any observed expression value. Without one, no clause can be
+    ;; nested inside another, so the output check skips its subtree walk.
+    (+ (exec (fd s231 nested-seen)
+      (, (fd-observed-type $cd $p $v $value 1))
+      (O (+ (fd-nested-seen)))))
     (+ (exec (fd s226 observed-arities)
       (, (fd-predicate-mode true) (fd-observed-type $cd $p $v $value 1))
       (O (pure (fd-observed-arity $cd $p $v $arity) $arity
